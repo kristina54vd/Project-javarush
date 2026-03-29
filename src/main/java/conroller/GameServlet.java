@@ -57,6 +57,7 @@ public class GameServlet extends HttpServlet {
             return;
         }
 
+
         if ("answer".equals(action)) {
             processAnswer(request, session);
             response.sendRedirect(request.getContextPath() + "/game");
