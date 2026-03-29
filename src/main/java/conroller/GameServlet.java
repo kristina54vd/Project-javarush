@@ -1,5 +1,6 @@
 package conroller;
-import model.entity.Question;
+
+import model.Question;
 import service.GameService;
 
 import javax.servlet.ServletException;
@@ -9,6 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+
 @WebServlet("/game")
 public class GameServlet extends HttpServlet {
 

@@ -3,8 +3,8 @@ package service;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
-import model.entity.Answer;
-import model.entity.Question;
+import model.Answer;
+import model.Question;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -28,8 +28,7 @@ public class GameService implements Serializable {
     }
 
     private void loadFromJson() {
-        try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("game-data.json");
-             Reader reader = new InputStreamReader(inputStream)) {
+        try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("game-data.json"); Reader reader = new InputStreamReader(inputStream)) {
 
             Gson gson = new Gson();
             JsonObject jsonObject = gson.fromJson(reader, JsonObject.class);
@@ -37,7 +36,8 @@ public class GameService implements Serializable {
             gameTitle = jsonObject.get("gameTitle").getAsString();
             totalQuestions = jsonObject.get("totalQuestions").getAsInt();
 
-            Type listType = new TypeToken<List<Question>>(){}.getType();
+            Type listType = new TypeToken<List<Question>>() {
+            }.getType();
             List<Question> questions = gson.fromJson(jsonObject.get("questions"), listType);
 
             for (Question q : questions) {

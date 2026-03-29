@@ -1,9 +1,8 @@
-package model.entity;
-
-import java.util.List;
+package model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Question implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -30,17 +29,37 @@ public class Question implements Serializable {
     }
 
     // Геттеры и сеттеры
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getText() { return text; }
-    public void setText(String text) { this.text = text; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public List<Answer> getAnswers() { return answers; }
-    public void setAnswers(List<Answer> answers) { this.answers = answers; }
+    public String getText() {
+        return text;
+    }
 
-    public Boolean getIsGodFinish() { return isGodFinish; }
-    public void setIsGodFinish(Boolean isGodFinish) { this.isGodFinish = isGodFinish; }
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public List<Answer> getAnswers() {
+        return answers;
+    }
+
+    public void setAnswers(List<Answer> answers) {
+        this.answers = answers;
+    }
+
+    public Boolean getIsGodFinish() {
+        return isGodFinish;
+    }
+
+    public void setIsGodFinish(Boolean isGodFinish) {
+        this.isGodFinish = isGodFinish;
+    }
 
     public void addAnswer(Answer answer) {
         answers.add(answer);
